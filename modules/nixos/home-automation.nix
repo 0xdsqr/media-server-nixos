@@ -12,20 +12,18 @@ in
     # Home Assistant - Home automation (port 8123)
     services.home-assistant = lib.mkIf cfg.homeAssistant.enable {
       enable = true;
-      extraComponents =
-        [
-          # Required for onboarding
-          "analytics"
-          "google_translate"
-          "met"
-          "radio_browser"
-          "shopping_list"
-          # Recommended for performance
-          "isal"
-        ]
-        ++ (lib.optional cfg.mosquitto.enable "mqtt")
-        ++ (lib.optional cfg.frigate.enable "frigate")
-        ++ cfg.homeAssistant.extraComponents;
+      extraComponents = [
+        # Required for onboarding
+        "analytics"
+        "google_translate"
+        "met"
+        "radio_browser"
+        "shopping_list"
+        # Recommended for performance
+        "isal"
+      ]
+      ++ (lib.optional cfg.mosquitto.enable "mqtt")
+      ++ cfg.homeAssistant.extraComponents;
       config = {
         default_config = { };
       };

@@ -94,7 +94,11 @@ lib: {
         type = lib.types.listOf lib.types.str;
         default = [ ];
         description = "Additional Home Assistant components to enable (e.g. zwave_js)";
-        example = [ "zwave_js" "hue" "cast" ];
+        example = [
+          "zwave_js"
+          "hue"
+          "cast"
+        ];
       };
     };
 

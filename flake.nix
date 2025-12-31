@@ -34,10 +34,7 @@
       nixosModules.default = self.nixosModules.media-server;
 
       # Dev shell for working on this module (all systems including macOS)
-      devShells = forAll (
-        system:
-        import ./devshell.nix { pkgs = nixpkgs.legacyPackages.${system}; }
-      );
+      devShells = forAll (system: import ./devshell.nix { pkgs = nixpkgs.legacyPackages.${system}; });
 
       # Formatter (all systems)
       formatter = forAll (
