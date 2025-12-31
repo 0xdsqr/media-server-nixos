@@ -46,6 +46,7 @@ in
     # Frigate - NVR with object detection (port 5000, rtsp 8554)
     services.frigate = lib.mkIf cfg.frigate.enable {
       enable = true;
+      hostname = "frigate";
       settings = {
         mqtt = lib.mkIf cfg.mosquitto.enable {
           enabled = true;
